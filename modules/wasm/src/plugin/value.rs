@@ -92,7 +92,9 @@ mod tests {
     fn values_cross_the_wire_by_kind() {
         let record = json!({"a": [1, "x", true], "b": null, "c": {"d": 2.5}});
         let nodes = to_nodes(&record, ValueType::Record).expect("record");
-        assert_eq!(from_nodes(&nodes).expect("back"), record);
+        // The wire contract represents every number as f64.
+        let expected = json!({"a": [1.0, "x", true], "b": null, "c": {"d": 2.5}});
+        assert_eq!(from_nodes(&nodes).expect("back"), expected);
         let vector = to_nodes(&json!([1.0, 2.0]), ValueType::Vector).expect("vector");
         assert!(matches!(&vector[0], Node::Vector(v) if v == &[1.0, 2.0]));
         assert!(to_nodes(&json!("x"), ValueType::Number).is_err());
