@@ -1,0 +1,22 @@
+[package]
+name = "decyra-module-stats"
+description = "Module stats: statistical lookups on data tables for scripts (sorted search, knot tables)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+decyra-module-numeric = { workspace = true }
+decyra-sdk = { workspace = true }
+rhai = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,37 @@
+package decyra:plugin@1.0.0;
+
+/// What a plugin exports: the contracts of its blocks, and a way to run them.
+interface block {
+    use types.{value-kind, value, failure};
+
+    /// An input, output or parameter of a block.
+    record port {
+        name: string,
+        kind: value-kind,
+        /// Inputs and outputs: may be absent. Parameters: may be left out
+        /// (the block then uses its default).
+        optional: bool,
+        doc: string,
+    }
+
+    /// The contract of one block, checked by the host at load time.
+    record contract {
+        /// Kebab case, unique within the plugin, e.g. `tail-surprise`.
+        name: string,
+        /// Semantic version of the block's behaviour.
+        version: string,
+        doc: string,
+        inputs: list<port>,
+        outputs: list<port>,
+        params: list<port>,
+    }
+
+    /// The blocks of this plugin. A block's position in this list is the
+    /// `block` argument of `run`.
+    describe: func() -> list<contract>;
+
+    /// Runs block number `block` once. `inputs` and `params` come in the
+    /// order of the contract's ports (absent where not given); the answer
+    /// lists the outputs in the order of the contract's outputs.
+    run: func(block: u32, inputs: list<value>, params: list<value>) -> result<list<value>, failure>;
+}

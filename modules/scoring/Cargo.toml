@@ -1,0 +1,30 @@
+[package]
+name = "decyra-module-scoring"
+description = "Module scoring: built-in blocks for scoring pipelines (feature vectors, rarity, deviation, fusion, formatting)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+decyra-models = { workspace = true }
+decyra-module-numeric = { workspace = true }
+decyra-module-profile = { workspace = true }
+decyra-sdk = { workspace = true }
+rhai = { workspace = true }
+rustc-hash = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+decyra-engine = { workspace = true }
+decyra-model = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

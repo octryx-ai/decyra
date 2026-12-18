@@ -1,0 +1,28 @@
+[package]
+name = "decyra-aws"
+description = "Shared AWS SDK configuration for AWS-backed modules"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+test = false
+doctest = false
+
+[features]
+s3 = ["dep:aws-sdk-s3"]
+
+[dependencies]
+aws-config = { workspace = true }
+aws-smithy-http-client = { workspace = true }
+aws-smithy-runtime-api = { workspace = true }
+decyra-sdk = { workspace = true }
+aws-sdk-s3 = { workspace = true, optional = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+
+[lints]
+workspace = true

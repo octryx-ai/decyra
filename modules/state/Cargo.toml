@@ -1,0 +1,25 @@
+[package]
+name = "decyra-module-state"
+description = "Module state: lookup, batch_lookup, write, update, modify, take, lease and release nodes on any state store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+test = false
+doctest = false
+
+[dependencies]
+schemars = { workspace = true }
+decyra-sdk = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+rhai = { workspace = true }
+tokio = { workspace = true, features = ["time"] }
+uuid = { workspace = true, features = ["v4"] }
+
+
+[lints]
+workspace = true

@@ -1,0 +1,14 @@
+package decyra:plugin@1.0.0;
+
+/// A Decyra plugin: blocks the host runs. A component imports only the
+/// capabilities it uses; the host links only those the configuration
+/// grants and refuses a plugin that needs more.
+world plugin {
+    import tables;
+    import source;
+    import secret;
+    import http;
+    import math;
+
+    export block;
+}

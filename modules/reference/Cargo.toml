@@ -1,0 +1,39 @@
+[package]
+name = "decyra-module-reference"
+description = "Module reference: reference data (GeoIP databases, JSON tables, values over time) from the bundle or behind a pointer, reloaded without a new revision"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+arc-swap = { workspace = true }
+aws-sdk-s3 = { workspace = true }
+data-encoding = { workspace = true }
+decyra-aws = { workspace = true, features = ["s3"] }
+decyra-sdk = { workspace = true }
+ipnet = { workspace = true }
+jiff = { workspace = true }
+maxminddb = { workspace = true }
+rangemap = { workspace = true }
+reqwest = { workspace = true }
+rhai = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true, features = ["sync"] }
+tracing = { workspace = true }
+zip = { workspace = true }
+
+[dev-dependencies]
+axum = { workspace = true }
+decyra-engine = { workspace = true }
+decyra-model = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,51 @@
+package decyra:plugin@1.0.0;
+
+/// Values that cross the boundary between the host and a plugin.
+interface types {
+    /// The type of an input, output or parameter.
+    enum value-kind {
+        number,
+        text,
+        boolean,
+        /// Items of any kind.
+        %list,
+        /// Numbers as one block (f64), e.g. a feature vector.
+        vector,
+        /// Named fields of any kind.
+        %record,
+        /// Any of the above; the block checks it itself.
+        any,
+    }
+
+    /// One node of a value tree.
+    variant node {
+        /// No value: a missing optional input or an output left empty.
+        absent,
+        number(f64),
+        text(string),
+        boolean(bool),
+        vector(list<f64>),
+        /// Items: indices of other nodes of the same value.
+        %list(list<u32>),
+        /// Fields: names and indices of other nodes of the same value.
+        %record(list<field>),
+    }
+
+    /// A field of a record node.
+    record field {
+        name: string,
+        node: u32,
+    }
+
+    /// A value as a flat tree: the root is `nodes[0]`; lists and records
+    /// point to later nodes by index. The component model has no recursive
+    /// types, hence the indices. A scalar is a tree of one node.
+    type value = list<node>;
+
+    /// Why a call failed: a stable code in kebab case (e.g.
+    /// `invalid-input`, `not-granted`) and a message for people.
+    record failure {
+        code: string,
+        message: string,
+    }
+}

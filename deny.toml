@@ -1,0 +1,54 @@
+# Public registry and pinned Git dependencies.
+[graph]
+all-features = false
+
+[advisories]
+yanked = "deny"
+
+[licenses]
+confidence-threshold = 0.93
+# The list is the policy, not an inventory of current dependencies.
+unused-allowed-license = "allow"
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "MIT",
+    # MIT without the attribution clause; borrow-or-share (via jsonschema).
+    "MIT-0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    # Permissive, OSI-approved; foldhash (via petgraph -> hashbrown).
+    "Zlib",
+    # Unicode data license (OSI-approved, permissive); used by unicode-ident,
+    # which every proc-macro depends on.
+    "Unicode-3.0",
+]
+# Single-crate exceptions, owner-approved 2026-12-01.
+# Both come unconditionally with rhai; re-check when rhai drops them.
+exceptions = [
+    { crate = "smartstring", allow = ["MPL-2.0"] },
+    { crate = "tiny-keccak", allow = ["CC0-1.0"] },
+    # Mozilla CA bundle data (permissive data license); via reqwest in the faucet module.
+    { crate = "webpki-root-certs", allow = ["CDLA-Permissive-2.0"] },
+    # Same CA data, via the mongodb driver.
+    { crate = "webpki-roots", allow = ["CDLA-Permissive-2.0"] },
+    # Boost Software License (OSI, MIT-like, no copyleft); via the redis client.
+    { crate = "xxhash-rust", allow = ["BSL-1.0"] },
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Internal path dependencies (publish = false) carry no version.
+allow-wildcard-paths = true
+deny = [
+    { name = "serde_yaml", reason = "deprecated; use serde-saphyr" },
+    { name = "serde_yml", reason = "archived, RUSTSEC-2025-0068; use serde-saphyr" },
+    { name = "backoff", reason = "unmaintained, RUSTSEC-2025-0012; use backon" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-git = ["https://github.com/octryx-ai/rule-engine-oss", "https://github.com/octryx-ai/rhai"]

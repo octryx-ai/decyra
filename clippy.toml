@@ -1,0 +1,2 @@
+# Small functions are a project rule (see the design notes §4).
+too-many-lines-threshold = 40

@@ -1,0 +1,32 @@
+[package]
+name = "decyra-module-wasm"
+description = "Module wasm: building blocks and plugins as WebAssembly components (wasmtime), plugins with granted capabilities"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+test = false
+doctest = false
+
+[dependencies]
+decyra-model = { workspace = true }
+decyra-sdk = { workspace = true }
+reqwest = { workspace = true }
+serde-saphyr = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+wasmtime = { workspace = true }
+
+[dev-dependencies]
+decyra-engine = { workspace = true }
+decyra-module-fetch = { workspace = true }
+decyra-module-memory = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "net", "io-util"] }
+
+[lints]
+workspace = true

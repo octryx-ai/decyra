@@ -1,0 +1,24 @@
+[package]
+name = "decyra-module-rhai-sci"
+description = "Module rhai-sci: statistics and math functions for scripts and expressions"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+schemars = { workspace = true }
+decyra-sdk = { workspace = true }
+rhai = { workspace = true }
+rhai-sci = { workspace = true }
+
+[dev-dependencies]
+rhai = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,32 @@
+[package]
+name = "decyra-module-files"
+description = "Module files: datasource files (a directory or an S3 prefix) and node file_write (records into rolled JSON Lines or CSV files, off the request path)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+test = false
+doctest = false
+
+[dependencies]
+aws-sdk-s3 = { workspace = true }
+decyra-aws = { workspace = true, features = ["s3"] }
+decyra-sdk = { workspace = true }
+fastrand = { workspace = true }
+flate2 = { workspace = true }
+jiff = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true, features = ["sync"] }
+tracing = { workspace = true }
+zstd = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+
+[lints]
+workspace = true

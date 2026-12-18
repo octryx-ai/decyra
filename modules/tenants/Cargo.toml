@@ -1,0 +1,20 @@
+[package]
+name = "decyra-module-tenants"
+description = "Module tenants: resolve the tenant behind an event's alias, with resolved properties"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+decyra-sdk = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+[package]
+name = "decyra-values"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = []
+patterns = ["dep:fancy-regex", "dep:regex"]
+typed = ["dep:serde", "dep:serde_path_to_error"]
+legacy-rhai = ["dep:rhai", "patterns", "dep:rustc-hash", "typed"]
+
+[dependencies]
+fancy-regex = { workspace = true, optional = true }
+regex = { workspace = true, optional = true }
+rhai = { workspace = true, optional = true }
+rustc-hash = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true }
+serde_path_to_error = { workspace = true, optional = true }
+
+[lints]
+workspace = true

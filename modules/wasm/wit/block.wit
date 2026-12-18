@@ -1,0 +1,10 @@
+package decyra:block;
+
+/// A building block in WebAssembly: outputs from input and settings, nothing
+/// else. The world imports nothing; a block gets no capabilities.
+world block {
+    /// `request` is JSON `{"input": {…}, "settings": {…}}`: the block's
+    /// inputs and settings as its contract declares them. The answer is the
+    /// outputs as a JSON object, or an error text that fails the node.
+    export run: func(request: string) -> result<string, string>;
+}

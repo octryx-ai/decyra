@@ -1,0 +1,29 @@
+[package]
+name = "decyra-module-appcenter"
+description = "Module appcenter: approved rule sets pulled from the authoring system (rule wire v2), verified and signed"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+arc-swap = { workspace = true }
+canonical-rule-engine = { workspace = true }
+decyra-module-lists = { workspace = true }
+decyra-module-rules = { workspace = true }
+decyra-module-tenants = { workspace = true }
+decyra-sdk = { workspace = true }
+reqwest = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["raw_value"] }
+sha2 = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,147 @@
+[package]
+name = "decyra-processor"
+description = "The Decyra processor: serves a bundle's entrypoints and hot-reloads it"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "decyra"
+path = "src/main.rs"
+
+[lib]
+test = false
+doctest = false
+
+# One feature per module. A module is linked, and so registered, only when
+# its feature is enabled; slim builds drop what they do not need.
+[features]
+default = ["mimalloc", "artifacts-s3", "appcenter", "memory", "cron", "dynamodb", "sqs", "http", "keyring", "state", "publish", "fetch", "clickhouse", "formula", "functions", "profile", "redis", "reference", "mongodb", "rhai-sci", "model", "rules", "tenants", "lists", "text", "types", "wasm", "numeric", "stats", "scoring", "onnx", "sql", "files"]
+# mimalloc as the global allocator: less CPU
+# per request than the system allocator; off falls back to the system one.
+mimalloc = ["dep:mimalloc"]
+# The Rhai fork's bytecode VM for scripts (decyra-sdk `grain`), used only with
+# DECYRA_SCRIPT_VM=grain.
+grain = ["decyra-sdk/grain"]
+# Artifact store on S3 (pointer files of bundles); a directory store works without.
+artifacts-s3 = ["decyra-artifacts/s3"]
+memory = ["dep:decyra-module-memory"]
+appcenter = ["dep:decyra-module-appcenter", "rules", "tenants", "lists"]
+mongodb = ["dep:decyra-module-mongodb"]
+model = ["dep:decyra-module-model"]
+rules = ["dep:decyra-module-rules"]
+tenants = ["dep:decyra-module-tenants"]
+lists = ["dep:decyra-module-lists"]
+cron = ["dep:decyra-module-cron"]
+profile = ["dep:decyra-module-profile", "redis"]
+dynamodb = ["dep:decyra-module-dynamodb"]
+sqs = ["dep:decyra-module-sqs"]
+sql = ["dep:decyra-module-sql"]
+http = ["dep:decyra-module-http"]
+keyring = ["dep:decyra-module-keyring"]
+state = ["dep:decyra-module-state"]
+publish = ["dep:decyra-module-publish"]
+redis = ["dep:decyra-module-redis"]
+reference = ["dep:decyra-module-reference"]
+rhai-sci = ["dep:decyra-module-rhai-sci"]
+text = ["dep:decyra-module-text"]
+types = ["dep:decyra-module-types"]
+wasm = ["dep:decyra-module-wasm"]
+numeric = ["dep:decyra-module-numeric"]
+stats = ["dep:decyra-module-stats", "numeric"]
+scoring = ["dep:decyra-module-scoring", "dep:decyra-models", "numeric"]
+onnx = ["dep:decyra-module-onnx"]
+faucet = ["dep:decyra-module-faucet"]
+native-units = ["formula", "decyra-module-formula/native-units"]
+formula = ["dep:decyra-module-formula", "dep:decyra-calc"]
+fetch = ["dep:decyra-module-fetch"]
+files = ["dep:decyra-module-files"]
+clickhouse = ["dep:decyra-module-clickhouse"]
+functions = ["dep:decyra-module-functions"]
+# Faucet connectors beyond file/jsonl, e.g. `--features faucet-kafka`.
+faucet-kafka = ["faucet", "decyra-module-faucet/source-kafka"]
+faucet-s3 = ["faucet", "decyra-module-faucet/source-s3"]
+
+[dependencies]
+mimalloc = { workspace = true, optional = true }
+decyra-artifacts = { workspace = true, default-features = false }
+decyra-authoring = { workspace = true }
+decyra-engine = { workspace = true }
+decyra-model = { workspace = true }
+decyra-sdk = { workspace = true }
+decyra-module-appcenter = { workspace = true, optional = true }
+decyra-module-cron = { workspace = true, optional = true }
+decyra-module-dynamodb = { workspace = true, optional = true }
+decyra-module-faucet = { workspace = true, optional = true }
+decyra-calc = { workspace = true, optional = true }
+decyra-module-formula = { workspace = true, optional = true }
+decyra-module-fetch = { workspace = true, optional = true }
+decyra-module-files = { workspace = true, optional = true }
+decyra-module-clickhouse = { workspace = true, optional = true }
+decyra-module-functions = { workspace = true, optional = true }
+decyra-module-http = { workspace = true, optional = true }
+decyra-module-keyring = { workspace = true, optional = true }
+decyra-module-lists = { workspace = true, optional = true }
+decyra-module-memory = { workspace = true, optional = true }
+decyra-module-model = { workspace = true, optional = true }
+decyra-module-mongodb = { workspace = true, optional = true }
+decyra-module-numeric = { workspace = true, optional = true }
+decyra-module-stats = { workspace = true, optional = true }
+decyra-module-scoring = { workspace = true, optional = true }
+decyra-models = { workspace = true, optional = true }
+decyra-module-onnx = { workspace = true, optional = true }
+decyra-module-profile = { workspace = true, optional = true }
+decyra-module-publish = { workspace = true, optional = true }
+decyra-module-redis = { workspace = true, optional = true }
+decyra-module-reference = { workspace = true, optional = true }
+decyra-module-rules = { workspace = true, optional = true }
+decyra-module-rhai-sci = { workspace = true, optional = true }
+decyra-module-sqs = { workspace = true, optional = true }
+decyra-module-sql = { workspace = true, optional = true }
+decyra-module-state = { workspace = true, optional = true }
+decyra-module-tenants = { workspace = true, optional = true }
+decyra-module-text = { workspace = true, optional = true }
+decyra-module-types = { workspace = true, optional = true }
+decyra-module-wasm = { workspace = true, optional = true }
+anyhow = { workspace = true }
+arc-swap = { workspace = true }
+jiff = { workspace = true }
+axum = { workspace = true }
+hyper-util = { workspace = true, features = ["server-auto", "service", "tokio"] }
+rustls = { workspace = true }
+tokio-rustls = { workspace = true }
+tower = { workspace = true }
+x509-cert = { workspace = true }
+jsonschema = { workspace = true }
+matchit = { workspace = true }
+glob = { workspace = true }
+prometheus-client = { workspace = true }
+reqwest = { workspace = true, features = ["form", "json", "query"] }
+zip = { workspace = true }
+aws-lc-rs = { workspace = true }
+base64 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde-saphyr = { workspace = true }
+zstd = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "signal", "net"] }
+tokio-util = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+opentelemetry = { workspace = true }
+opentelemetry_sdk = { workspace = true }
+opentelemetry-otlp = { workspace = true }
+tracing-opentelemetry = { workspace = true }
+
+[dev-dependencies]
+aws-config = { workspace = true }
+aws-sdk-dynamodb = { workspace = true }
+aws-sdk-sqs = { workspace = true }
+jsonwebtoken = { workspace = true }
+opentelemetry_sdk = { workspace = true, features = ["testing"] }
+rcgen = { workspace = true }
+
+[lints]
+workspace = true

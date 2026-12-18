@@ -1,0 +1,102 @@
+package decyra:plugin@1.0.0;
+
+/// Shared tables the host loads once and every instance reads in place;
+/// nothing is copied into the plugin unless it asks for a whole row.
+/// Rows are found by key, columns by name; both resolve to indices so hot
+/// paths pass numbers, not strings. Capability `table:<name>`.
+interface tables {
+    use types.{value, failure};
+
+    /// A table opened by the name the pipeline binds it to.
+    type table = u32;
+
+    /// Opens a table; fails with `not-granted` unless the configuration
+    /// grants this plugin `table:<name>`. The same table always gets the
+    /// same handle, so opening it per call is cheap.
+    open: func(name: string) -> result<table, failure>;
+    /// The index of a column, if the table has it.
+    column: func(table: table, name: string) -> option<u32>;
+    /// The index of the row with `key`, if there is one.
+    row: func(table: table, key: string) -> option<u32>;
+    /// A number cell; none if empty or of another kind.
+    number: func(table: table, row: u32, column: u32) -> option<f64>;
+    /// A text cell; none if empty or of another kind.
+    text: func(table: table, row: u32, column: u32) -> option<string>;
+    /// The length of a vector cell.
+    length: func(table: table, row: u32, column: u32) -> option<u32>;
+    /// Element `index` of a vector cell.
+    element: func(table: table, row: u32, column: u32, index: u32) -> option<f64>;
+    /// How many elements of an ascending vector cell are `<= x`: a binary
+    /// search in the host.
+    rank: func(table: table, row: u32, column: u32, x: f64) -> option<u32>;
+    /// A whole row as a record, copied: for small rows.
+    get: func(table: table, row: u32) -> value;
+}
+
+/// A data source the platform configures (key-value view of a database,
+/// cache or store), with the platform's connections. Capability
+/// `source:<name>`.
+interface source {
+    use types.{value, failure};
+
+    /// The record at `key`, or none.
+    read: func(source: string, key: string) -> result<option<value>, failure>;
+    /// Replaces the record at `key`.
+    write: func(source: string, key: string, data: value) -> result<_, failure>;
+}
+
+/// Secrets the plugin can hand to the host without seeing them.
+/// Capability `secret:<name>`.
+interface secret {
+    use types.{failure};
+
+    /// A handle to a secret; the plugin never sees its value.
+    type secret = u32;
+
+    get: func(name: string) -> result<secret, failure>;
+}
+
+/// HTTP to targets the configuration allows. Capability `http:<target>`,
+/// where a target is a URL prefix such as `https://api.example.com/v1/`.
+interface http {
+    use types.{failure};
+    use secret.{secret};
+
+    /// A header value as text, or a secret the host fills in.
+    variant header-value {
+        plain(string),
+        secret(secret),
+    }
+
+    record header {
+        name: string,
+        value: header-value,
+    }
+
+    record request {
+        method: string,
+        url: string,
+        headers: list<header>,
+        body: list<u8>,
+        /// Bounded by the step's deadline in any case.
+        timeout-ms: u32,
+    }
+
+    record response {
+        status: u16,
+        headers: list<tuple<string, string>>,
+        body: list<u8>,
+    }
+
+    /// Sends a request; fails with `not-granted` for a target the
+    /// configuration does not allow.
+    send: func(request: request) -> result<response, failure>;
+}
+
+/// Mathematics from the host's libm, so a plugin computes bit for bit what
+/// a native block computes on the same machine. Always granted.
+interface math {
+    ln: func(x: f64) -> f64;
+    log1p: func(x: f64) -> f64;
+    exp: func(x: f64) -> f64;
+}
