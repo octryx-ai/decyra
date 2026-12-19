@@ -8,12 +8,19 @@ use axum::{
 use decyra_processor::{Runtime, Settings, admin, router};
 use tower::ServiceExt;
 
-fn isolated() -> Command {
-    let mut cmd = Command::new(std::env::current_exe().unwrap());
-    cmd.env_clear()
-        .env("DECYRA_BUNDLE", std::env::temp_dir())
-        .env("TEST_CHILD", "1");
-    cmd
+fn run_child(test: &str, settings: &[(&str, &str)]) {
+    // Settings inspect the entire bundle tree for listener defaults.
+    let dir = std::env::temp_dir().join(format!("decyra-{test}-{}", std::process::id()));
+    std::fs::create_dir(&dir).unwrap();
+    let result = Command::new(std::env::current_exe().unwrap())
+        .args(["--exact", test])
+        .env_clear()
+        .env("DECYRA_BUNDLE", &dir)
+        .env("TEST_CHILD", "1")
+        .envs(settings.iter().copied())
+        .status();
+    std::fs::remove_dir(dir).unwrap();
+    assert!(result.unwrap().success());
 }
 
 async fn status(app: &Router, path: &str, bearer: Option<&str>) -> StatusCode {
@@ -28,13 +35,7 @@ async fn status(app: &Router, path: &str, bearer: Option<&str>) -> StatusCode {
 #[tokio::test]
 async fn admin_routes() {
     if std::env::var_os("TEST_CHILD").is_none() {
-        assert!(
-            isolated()
-                .args(["--exact", "admin_routes"])
-                .status()
-                .unwrap()
-                .success()
-        );
+        run_child("admin_routes", &[]);
         return;
     }
     let mut settings = Settings::from_env().unwrap();
@@ -76,12 +77,11 @@ fn blank_workbench_token() {
         assert!(Settings::from_env().is_err_and(|e| e.to_string().contains("must not be blank")));
         return;
     }
-    let success = isolated()
-        .args(["--exact", "blank_workbench_token"])
-        .env("DECYRA_WORKBENCH_LISTEN", "127.0.0.1:0")
-        .env("DECYRA_WORKBENCH_TOKEN", " ")
-        .status()
-        .unwrap()
-        .success();
-    assert!(success);
+    run_child(
+        "blank_workbench_token",
+        &[
+            ("DECYRA_WORKBENCH_LISTEN", "127.0.0.1:0"),
+            ("DECYRA_WORKBENCH_TOKEN", " "),
+        ],
+    );
 }
